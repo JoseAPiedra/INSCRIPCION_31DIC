@@ -1,5 +1,10 @@
 {
-  "info": [],
+  "info": [
+    {
+      "src": "images/info/IMG_6783.JPG",
+      "alt": "Img 6783"
+    }
+  ],
   "evento": [
     {
       "src": "images/evento/IMG_4139.jpg",
@@ -32,10 +37,6 @@
     {
       "src": "images/evento/IMG_6772.JPG",
       "alt": "Img 6772"
-    },
-    {
-      "src": "images/evento/IMG_6783.JPG",
-      "alt": "Img 6783"
     }
   ]
 }
