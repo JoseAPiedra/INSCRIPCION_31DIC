@@ -1,8 +1,41 @@
 {
-  "info": [
-    { "src": "images/recorrido.jpg", "alt": "Mapa del recorrido" }
-  ],
+  "info": [],
   "evento": [
-    { "src": "images/salida.jpg", "alt": "Salida del evento" }
+    {
+      "src": "images/evento/IMG_4139.jpg",
+      "alt": "Img 4139"
+    },
+    {
+      "src": "images/evento/IMG_4243.jpg",
+      "alt": "Img 4243"
+    },
+    {
+      "src": "images/evento/IMG_4247.jpg",
+      "alt": "Img 4247"
+    },
+    {
+      "src": "images/evento/IMG_4271.jpg",
+      "alt": "Img 4271"
+    },
+    {
+      "src": "images/evento/IMG_4273.jpg",
+      "alt": "Img 4273"
+    },
+    {
+      "src": "images/evento/IMG_6757.JPG",
+      "alt": "Img 6757"
+    },
+    {
+      "src": "images/evento/IMG_6764.JPG",
+      "alt": "Img 6764"
+    },
+    {
+      "src": "images/evento/IMG_6772.JPG",
+      "alt": "Img 6772"
+    },
+    {
+      "src": "images/evento/IMG_6783.JPG",
+      "alt": "Img 6783"
+    }
   ]
 }
