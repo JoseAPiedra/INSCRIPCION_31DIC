@@ -314,18 +314,18 @@
     let FOTOS_INFO = [];
     let FOTOS_EVENTO = [];
 
-    async function cargarFotosDinamicas() {
+    async function cargarFotosDesdeJson() {
       try {
-        const res = await fetch("fotos.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        FOTOS_INFO = Array.isArray(data.info) ? data.info : [];
-        FOTOS_EVENTO = Array.isArray(data.evento) ? data.evento : [];
+        const respuesta = await fetch("fotos.json", { cache: "no-store" });
+        if (!respuesta.ok) return;
+        const datos = await respuesta.json();
+        FOTOS_INFO = Array.isArray(datos.info) ? datos.info : [];
+        FOTOS_EVENTO = Array.isArray(datos.evento) ? datos.evento : [];
         renderGaleria();
-      } catch (_) {}
+      } catch (_) {
+        
+      }
     }
-
-    cargarFotosDinamicas();
 
     /* VIDEOS: pueden ser de YouTube (solo el ID) o archivos subidos a "videos/".
        { tipo: "youtube", id: "dQw4w9WgXcQ", titulo: "Recorrido" }
