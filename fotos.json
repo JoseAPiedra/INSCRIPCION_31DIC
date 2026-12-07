@@ -1,12 +1,12 @@
 {
   "info": [
     {
-      "src": "images/info/altimetria.jpg",
-      "alt": "Altimetria"
-    },
-    {
       "src": "images/info/informacion.jpg",
       "alt": "Informacion"
+    },
+    {
+      "src": "images/info/altimetria.jpg",
+      "alt": "Altimetria"
     },
     {
       "src": "images/info/trazado.jpg",
