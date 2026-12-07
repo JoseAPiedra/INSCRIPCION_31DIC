@@ -89,12 +89,15 @@
     .form-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 26px; }
     label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
     .field { margin-bottom: 20px; }
-    input[type="text"], select {
+    input[type="text"], input[type="email"], select {
       width: 100%; padding: 13px 14px; font-size: 1rem;
       background: var(--bg); color: var(--text);
       border: 1.5px solid var(--border); border-radius: 10px;
     }
-    input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,.25); }
+    input[type="text"]:focus, input[type="email"]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,.25); }
+    .invalid, .invalid:focus { border-color: var(--error) !important; box-shadow: 0 0 0 3px rgba(248,113,113,.25) !important; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hint { color: var(--muted); font-size: .82rem; margin: 6px 0 0; }
     .form-card .btn { width: 100%; }
     .message { display: none; margin-top: 18px; padding: 12px 14px; border-radius: 10px; text-align: center; font-size: .95rem; }
     .message.ok { display: block; background: rgba(74,222,128,.12); color: var(--ok); }
@@ -153,6 +156,7 @@
       nav li a { display: block; padding: 14px 4%; }
       section { padding: 50px 0; }
       .video-grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
 </head>
@@ -216,8 +220,23 @@
       <div class="form-wrap">
         <form id="formulario" class="form-card" novalidate>
           <div class="field">
-            <label for="nombre">Nombre completo</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez Mora" autocomplete="name" required>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Carlos" autocomplete="given-name" maxlength="40" required>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="apellido1">Primer apellido</label>
+              <input type="text" id="apellido1" name="apellido1" placeholder="Ej: Pérez" autocomplete="family-name" maxlength="40" required>
+            </div>
+            <div class="field">
+              <label for="apellido2">Segundo apellido</label>
+              <input type="text" id="apellido2" name="apellido2" placeholder="Ej: Mora" autocomplete="off" maxlength="40" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" autocomplete="email" inputmode="email" maxlength="254" required>
+            <p class="hint">Solo se permite una inscripción por correo.</p>
           </div>
           <div class="field">
             <label for="categoria">Categoría</label>
@@ -274,7 +293,7 @@
        ===================================================================== */
 
     // URL de la aplicación web de Google Apps Script (termina en /exec)
-    const ENDPOINT = "https://script.google.com/macros/s/AKfycbx9uVOpieEV9b9evSt6OdLrrU69VVEjTuZDL57ZOhxuGAa8rYXMZbBsqisPaPpO79Bb/exec";
+    const ENDPOINT = "PEGAR_AQUI_TU_URL";
 
     const EVENTO = {
       nombre: "Gran Evento de Ciclismo",
@@ -408,6 +427,9 @@
       mensaje.className = "message " + tipo;
     }
 
+    // Quita el borde rojo de un campo en cuanto la persona lo corrige
+    form.addEventListener("input", (ev) => ev.target.classList.remove("invalid"));
+
     // Bloquea el formulario en este dispositivo después de una inscripción
     function bloquearFormulario() {
       form.querySelectorAll("input, select, button").forEach((el) => (el.disabled = true));
@@ -422,15 +444,33 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nombre = form.nombre.value.trim();
+      // Solo letras (con tildes, ñ, ü...), separadas por espacio, guion o apóstrofo
+      const REGEX_NOMBRE = /^\p{L}+(?:[ '’-]\p{L}+)*$/u;
+      const REGEX_CORREO = /^[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+      const limpiar = (t) => t.normalize("NFC").replace(/\s+/g, " ").trim();
+      const nombreValido = (t) => t.length >= 2 && t.length <= 40 && REGEX_NOMBRE.test(t);
+
+      const nombre = limpiar(form.nombre.value);
+      const apellido1 = limpiar(form.apellido1.value);
+      const apellido2 = limpiar(form.apellido2.value);
+      const correo = form.correo.value.trim().toLowerCase();
       const categoria = form.categoria.value;
 
-      if (nombre.split(/\s+/).length < 2) {
-        mostrar("Por favor ingresá tu nombre completo (nombre y apellido).", "error");
-        return;
-      }
-      if (!categoria) {
-        mostrar("Por favor seleccioná una categoría.", "error");
+      const MSG_NOMBRE = "solo puede contener letras (sin números ni símbolos) y debe tener al menos 2 caracteres.";
+      const reglas = [
+        [form.nombre,    !nombreValido(nombre),    "El nombre " + MSG_NOMBRE],
+        [form.apellido1, !nombreValido(apellido1), "El primer apellido " + MSG_NOMBRE],
+        [form.apellido2, !nombreValido(apellido2), "El segundo apellido " + MSG_NOMBRE],
+        [form.correo,    correo.length > 254 || !REGEX_CORREO.test(correo), "Ingresá un correo electrónico válido (ej: nombre@ejemplo.com)."],
+        [form.categoria, !categoria,               "Por favor seleccioná una categoría."]
+      ];
+
+      form.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
+      const fallo = reglas.find((r) => r[1]);
+      if (fallo) {
+        fallo[0].classList.add("invalid");
+        fallo[0].focus();
+        mostrar(fallo[2], "error");
         return;
       }
       if (ENDPOINT === "PEGAR_AQUI_TU_URL") {
@@ -445,7 +485,7 @@
         // simple y Google Apps Script lo acepta sin problemas de CORS.
         const r = await fetch(ENDPOINT, {
           method: "POST",
-          body: JSON.stringify({ nombre, categoria })
+          body: JSON.stringify({ nombre, apellido1, apellido2, correo, categoria })
         });
         const resultado = await r.json();
 
@@ -455,7 +495,8 @@
           form.reset();
           bloquearFormulario();
         } else if (resultado.error === "duplicado") {
-          mostrar("Ya existe una inscripción con ese nombre. Cada persona puede inscribirse una sola vez.", "error");
+          form.correo.classList.add("invalid");
+          mostrar("Ya existe una inscripción con ese correo electrónico. Solo se permite una por persona.", "error");
         } else {
           mostrar(resultado.mensaje || "No se pudo enviar la inscripción. Intentá de nuevo.", "error");
         }
