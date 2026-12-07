@@ -164,7 +164,7 @@
 
   <header>
     <div class="container nav">
-      <a href="#inicio" class="logo">🚴 <span id="navNombre"></span></a>
+      <a href="#inicio" class="logo"><span id="navNombre"></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
       <nav>
         <ul id="menu">
@@ -180,12 +180,12 @@
   <!-- INICIO -->
   <section class="hero" id="inicio">
     <div class="container">
-      <div class="emoji">🚴‍♂️</div>
       <h1 id="heroNombre"></h1>
       <p id="heroDescripcion"></p>
       <div class="hero-meta">
-        <span class="pill">📅 <span id="heroFecha"></span></span>
-        <span class="pill">📍 <span id="heroLugar"></span></span>
+        <span class="pill">Fecha: <span id="heroFecha"></span></span>
+        <span class="pill">Salida: <span id="heroLugar"></span></span>
+        <span class="pill">Llegada: <span id="heroLlegada"></span></span>
       </div>
       <a href="#inscripcion" class="btn">¡Inscribite ahora!</a>
     </div>
@@ -202,10 +202,10 @@
       <div class="info-block card">
         <h3>Detalles importantes</h3>
         <ul>
-          <li>Hora de salida: <strong>por definir</strong></li>
-          <li>Punto de reunión: <strong>por definir</strong></li>
+          <li>Hora de salida: <strong>6:30 am</strong></li>
+          <li>Punto de reunión: <strong>Iglesia de Guadalupe.</strong></li>
           <li>Es obligatorio el uso de casco.</li>
-          <li>Recomendamos llevar hidratación y kit de reparación.</li>
+          <li>Por favor ser <strong>puntuales</strong> .</li>
         </ul>
       </div>
     </div>
@@ -296,18 +296,19 @@
     const ENDPOINT = "https://script.google.com/macros/s/AKfycby7oKALMMj5NGkuZvddifTq8uS-OmwzpQ8cdAaVj_5TwGtAdZ1VuTgpzjnhtIgSbJNZ/exec";
 
     const EVENTO = {
-      nombre: "Gran Evento de Ciclismo",
-      descripcion: "Una jornada para pedalear, competir y compartir con la comunidad ciclista.",
-      fecha: "Fecha por definir",
-      lugar: "Lugar por definir"
-    };
+    nombre: "Escalada 31 de Diciembre - Rancho Redondo",
+    descripcion: "Último evento del año, para disfrutar con amigos y cumplir con la tradición.",
+    fecha: "31 de diciembre de 2026",
+    lugar: "Iglesia de Guadalupe",
+    llegada: "Rancho Redondo"
+  };
 
     const CATEGORIAS = [
-      { nombre: "Open",     icono: "🏁", desc: "Categoría libre para todos los competidores." },
-      { nombre: "Juvenil",  icono: "⭐", desc: "Para jóvenes ciclistas en formación." },
-      { nombre: "Máster",   icono: "🏅", desc: "Para ciclistas de mayor trayectoria." },
-      { nombre: "Femenino", icono: "💪", desc: "Categoría exclusiva para mujeres." },
-      { nombre: "MTB",      icono: "🚵", desc: "Mountain bike, terreno off-road." }
+      { nombre: "Open",     icono: "", desc: "18-35 años" },
+      { nombre: "Juvenil",  icono: "", desc: "-18 años" },
+      { nombre: "Máster",   icono: "", desc: "+35 años" },
+      { nombre: "Femenino", icono: "", desc: "Categoría exclusiva para mujeres." },
+      { nombre: "MTB",      icono: "", desc: "Categoría exclusiva para mountain bike." }
     ];
 
     /* FOTOS: guardá las imágenes en la carpeta "images/" del repositorio y
@@ -342,6 +343,7 @@
     $("heroDescripcion").textContent = EVENTO.descripcion;
     $("heroFecha").textContent = EVENTO.fecha;
     $("heroLugar").textContent = EVENTO.lugar;
+    $("heroLlegada").textContent = EVENTO.llegada;
     $("anio").textContent = new Date().getFullYear();
 
     // --- Menú móvil ---
