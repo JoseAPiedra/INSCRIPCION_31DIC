@@ -1,12 +1,12 @@
 {
   "info": [
     {
-      "src": "images/info/informacion.jpg",
-      "alt": "Informacion"
-    },
-    {
       "src": "images/info/altimetria.jpg",
       "alt": "Altimetria"
+    },
+    {
+      "src": "images/info/informacion.jpg",
+      "alt": "Informacion"
     },
     {
       "src": "images/info/trazado.jpg",
@@ -45,10 +45,6 @@
     {
       "src": "images/evento/IMG_6772.JPG",
       "alt": "Img 6772"
-    },
-    {
-      "src": "images/evento/IMG_6783.JPG",
-      "alt": "Img 6783"
     }
   ]
 }
