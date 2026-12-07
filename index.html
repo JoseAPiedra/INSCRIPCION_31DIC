@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evento de Ciclismo | Inscripciones</title>
+  <meta name="description" content="Inscribite al evento de ciclismo. Información, videos y galería de fotos.">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --card: #16213a;
+      --text: #e8edf6;
+      --muted: #9aa8c2;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --border: #26344f;
+      --ok: #4ade80;
+      --error: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, video, iframe { max-width: 100%; display: block; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    section { padding: 70px 0; }
+    section.alt { background: var(--bg-soft); }
+    h2 { font-size: 1.9rem; margin: 0 0 6px; }
+    .section-sub { color: var(--muted); margin: 0 0 32px; }
+    .accent { color: var(--accent); }
+
+    /* NAV */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav a { color: var(--muted); font-weight: 600; font-size: 0.95rem; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .menu-btn { display: none; background: none; border: none; color: var(--text); font-size: 1.6rem; cursor: pointer; }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh; display: flex; align-items: center; text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(249,115,22,.25), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56,189,248,.18), transparent 45%),
+        linear-gradient(160deg, #0b1220, #14243f);
+      /* Para usar una foto de portada, descomentá la línea siguiente:
+      background-image: linear-gradient(rgba(11,18,32,.7), rgba(11,18,32,.85)), url("images/portada.jpg");
+      background-size: cover; background-position: center; */
+    }
+    .hero .emoji { font-size: 3.2rem; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin: 10px 0; line-height: 1.1; }
+    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin: 0 auto 28px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 30px; }
+    .pill { background: rgba(255,255,255,.07); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff; font-weight: 700;
+      padding: 14px 30px; border-radius: 10px; border: none; cursor: pointer; font-size: 1.05rem;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* CARDS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .card .ico { font-size: 1.8rem; margin-bottom: 8px; }
+    .info-block { margin-top: 28px; }
+    .info-block ul { color: var(--muted); padding-left: 20px; }
+
+    /* FORM */
+    .form-wrap { max-width: 520px; margin: 0 auto; }
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 26px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+    .field { margin-bottom: 20px; }
+    input[type="text"], select {
+      width: 100%; padding: 13px 14px; font-size: 1rem;
+      background: var(--bg); color: var(--text);
+      border: 1.5px solid var(--border); border-radius: 10px;
+    }
+    input[type="text"]:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(249,115,22,.25); }
+    .form-card .btn { width: 100%; }
+    .message { display: none; margin-top: 18px; padding: 12px 14px; border-radius: 10px; text-align: center; font-size: .95rem; }
+    .message.ok { display: block; background: rgba(74,222,128,.12); color: var(--ok); }
+    .message.error { display: block; background: rgba(248,113,113,.12); color: var(--error); }
+
+    /* VIDEOS */
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .video-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .video-item .frame { aspect-ratio: 16 / 9; background: #000; }
+    .video-item iframe, .video-item video { width: 100%; height: 100%; border: 0; }
+    .video-item h3 { margin: 0; padding: 14px 16px; font-size: 1rem; }
+
+    /* GALERIA */
+    .tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .tab {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: .95rem;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .gallery button {
+      padding: 0; border: none; background: var(--card); border-radius: 12px; overflow: hidden;
+      cursor: zoom-in; aspect-ratio: 4 / 3;
+    }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .gallery button:hover img { transform: scale(1.06); }
+    .empty {
+      grid-column: 1 / -1; text-align: center; color: var(--muted);
+      border: 2px dashed var(--border); border-radius: var(--radius); padding: 40px 20px;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,.92); align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 88vh; border-radius: 8px; }
+    .lightbox .close, .lightbox .nav-btn {
+      position: absolute; background: rgba(255,255,255,.12); color: #fff; border: none;
+      width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
+    }
+    .lightbox .close { top: 18px; right: 18px; }
+    .lightbox .prev { left: 18px; }
+    .lightbox .next { right: 18px; }
+
+    footer { text-align: center; padding: 30px 0; color: var(--muted); border-top: 1px solid var(--border); font-size: .9rem; }
+
+    @media (max-width: 720px) {
+      .menu-btn { display: block; }
+      nav ul {
+        display: none; position: absolute; top: 62px; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--border);
+      }
+      nav ul.open { display: flex; }
+      nav li a { display: block; padding: 14px 4%; }
+      section { padding: 50px 0; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="logo">🚴 <span id="navNombre"></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+      <nav>
+        <ul id="menu">
+          <li><a href="#info">Información</a></li>
+          <li><a href="#inscripcion">Inscripción</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#galeria">Galería</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- INICIO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="emoji">🚴‍♂️</div>
+      <h1 id="heroNombre"></h1>
+      <p id="heroDescripcion"></p>
+      <div class="hero-meta">
+        <span class="pill">📅 <span id="heroFecha"></span></span>
+        <span class="pill">📍 <span id="heroLugar"></span></span>
+      </div>
+      <a href="#inscripcion" class="btn">¡Inscribite ahora!</a>
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN -->
+  <section id="info" class="alt">
+    <div class="container">
+      <h2>Información del <span class="accent">evento</span></h2>
+      <p class="section-sub">Todo lo que necesitás saber antes de participar.</p>
+
+      <div class="grid" id="categoriasGrid"></div>
+
+      <div class="info-block card">
+        <h3>Detalles importantes</h3>
+        <ul>
+          <li>Hora de salida: <strong>por definir</strong></li>
+          <li>Punto de reunión: <strong>por definir</strong></li>
+          <li>Es obligatorio el uso de casco.</li>
+          <li>Recomendamos llevar hidratación y kit de reparación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSCRIPCIÓN -->
+  <section id="inscripcion">
+    <div class="container">
+      <h2 style="text-align:center">Formulario de <span class="accent">inscripción</span></h2>
+      <p class="section-sub" style="text-align:center">Completá tus datos para participar.</p>
+
+      <div class="form-wrap">
+        <form id="formulario" class="form-card" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez Mora" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria" required>
+              <option value="" selected disabled>Seleccioná una categoría</option>
+            </select>
+          </div>
+          <button type="submit" class="btn" id="btnEnviar">Inscribirme</button>
+          <div id="mensaje" class="message" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="alt">
+    <div class="container">
+      <h2>Videos <span class="accent">informativos</span></h2>
+      <p class="section-sub">Recorrido, recomendaciones y todo lo que debés saber.</p>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="container">
+      <h2>Galería de <span class="accent">fotos</span></h2>
+      <p class="section-sub">Información visual y recuerdos del evento.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="info">📋 Informativas</button>
+        <button class="tab" data-tab="evento">📸 Del evento</button>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="anio"></span> <span id="footNombre"></span> · Todos los derechos reservados
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="nav-btn prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="nav-btn next" id="lbNext" aria-label="Siguiente">›</button>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN — Editá solo esta sección para personalizar el sitio
+       ===================================================================== */
+
+    // URL de la aplicación web de Google Apps Script (termina en /exec)
+    const ENDPOINT = "PEGAR_AQUI_TU_URL";
+
+    const EVENTO = {
+      nombre: "Gran Evento de Ciclismo",
+      descripcion: "Una jornada para pedalear, competir y compartir con la comunidad ciclista.",
+      fecha: "Fecha por definir",
+      lugar: "Lugar por definir"
+    };
+
+    const CATEGORIAS = [
+      { nombre: "Open",     icono: "🏁", desc: "Categoría libre para todos los competidores." },
+      { nombre: "Juvenil",  icono: "⭐", desc: "Para jóvenes ciclistas en formación." },
+      { nombre: "Máster",   icono: "🏅", desc: "Para ciclistas de mayor trayectoria." },
+      { nombre: "Femenino", icono: "💪", desc: "Categoría exclusiva para mujeres." },
+      { nombre: "MTB",      icono: "🚵", desc: "Mountain bike, terreno off-road." }
+    ];
+
+    /* FOTOS: guardá las imágenes en la carpeta "images/" del repositorio y
+       agregalas aquí. Ejemplo:
+       { src: "images/info1.jpg", alt: "Mapa del recorrido" }            */
+    const FOTOS_INFO = [
+      // { src: "images/info1.jpg", alt: "Mapa del recorrido" },
+    ];
+    const FOTOS_EVENTO = [
+      // { src: "images/evento1.jpg", alt: "Salida del evento" },
+    ];
+
+    /* VIDEOS: pueden ser de YouTube (solo el ID) o archivos subidos a "videos/".
+       { tipo: "youtube", id: "dQw4w9WgXcQ", titulo: "Recorrido" }
+       { tipo: "archivo", src: "videos/info.mp4", titulo: "Información" }  */
+    const VIDEOS = [
+      // { tipo: "youtube", id: "ID_DEL_VIDEO", titulo: "Presentación del evento" },
+    ];
+
+    /* =====================================================================
+       FIN DE LA CONFIGURACIÓN
+       ===================================================================== */
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // --- Datos generales ---
+    document.title = EVENTO.nombre + " | Inscripciones";
+    $("navNombre").textContent = EVENTO.nombre;
+    $("footNombre").textContent = EVENTO.nombre;
+    $("heroNombre").textContent = EVENTO.nombre;
+    $("heroDescripcion").textContent = EVENTO.descripcion;
+    $("heroFecha").textContent = EVENTO.fecha;
+    $("heroLugar").textContent = EVENTO.lugar;
+    $("anio").textContent = new Date().getFullYear();
+
+    // --- Menú móvil ---
+    $("menuBtn").addEventListener("click", () => $("menu").classList.toggle("open"));
+    $("menu").addEventListener("click", () => $("menu").classList.remove("open"));
+
+    // --- Categorías (tarjetas + combo) ---
+    $("categoriasGrid").innerHTML = CATEGORIAS.map((c) =>
+      `<div class="card"><div class="ico">${c.icono}</div><h3>${esc(c.nombre)}</h3><p>${esc(c.desc)}</p></div>`
+    ).join("");
+    $("categoria").insertAdjacentHTML("beforeend",
+      CATEGORIAS.map((c) => `<option value="${esc(c.nombre)}">${esc(c.nombre)}</option>`).join(""));
+
+    // --- Videos ---
+    $("videoGrid").innerHTML = VIDEOS.length
+      ? VIDEOS.map((v) => {
+          const media = v.tipo === "youtube"
+            ? `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.id)}" title="${esc(v.titulo)}" loading="lazy" allowfullscreen></iframe>`
+            : `<video src="${esc(v.src)}" controls preload="metadata"></video>`;
+          return `<div class="video-item"><div class="frame">${media}</div><h3>${esc(v.titulo)}</h3></div>`;
+        }).join("")
+      : `<div class="empty" style="grid-column:1/-1;text-align:center;color:var(--muted);border:2px dashed var(--border);border-radius:14px;padding:40px 20px;">🎬 Los videos estarán disponibles muy pronto.</div>`;
+
+    // --- Galería + Lightbox ---
+    let tabActual = "info";
+    let listaActual = [];
+    let indice = 0;
+
+    function renderGaleria() {
+      listaActual = tabActual === "info" ? FOTOS_INFO : FOTOS_EVENTO;
+      $("galleryGrid").innerHTML = listaActual.length
+        ? listaActual.map((f, i) =>
+            `<button data-i="${i}" aria-label="Ampliar foto"><img src="${esc(f.src)}" alt="${esc(f.alt || "Foto del evento")}" loading="lazy"></button>`
+          ).join("")
+        : `<div class="empty">${tabActual === "info"
+            ? "📋 Pronto publicaremos información visual del evento."
+            : "📸 Las fotos del evento se publicarán después de que ocurra."}</div>`;
+    }
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        tabActual = btn.dataset.tab;
+        renderGaleria();
+      });
+    });
+
+    function abrirLightbox(i) {
+      indice = (i + listaActual.length) % listaActual.length;
+      $("lbImg").src = listaActual[indice].src;
+      $("lbImg").alt = listaActual[indice].alt || "";
+      $("lightbox").classList.add("open");
+      $("lightbox").setAttribute("aria-hidden", "false");
+    }
+    function cerrarLightbox() {
+      $("lightbox").classList.remove("open");
+      $("lightbox").setAttribute("aria-hidden", "true");
+    }
+    $("galleryGrid").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-i]");
+      if (b) abrirLightbox(Number(b.dataset.i));
+    });
+    $("lbClose").addEventListener("click", cerrarLightbox);
+    $("lbPrev").addEventListener("click", () => abrirLightbox(indice - 1));
+    $("lbNext").addEventListener("click", () => abrirLightbox(indice + 1));
+    $("lightbox").addEventListener("click", (e) => { if (e.target === $("lightbox")) cerrarLightbox(); });
+    document.addEventListener("keydown", (e) => {
+      if (!$("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") cerrarLightbox();
+      if (e.key === "ArrowLeft") abrirLightbox(indice - 1);
+      if (e.key === "ArrowRight") abrirLightbox(indice + 1);
+    });
+    renderGaleria();
+
+    // --- Formulario ---
+    const form = $("formulario");
+    const mensaje = $("mensaje");
+    const boton = $("btnEnviar");
+
+    function mostrar(texto, tipo) {
+      mensaje.textContent = texto;
+      mensaje.className = "message " + tipo;
+    }
+
+    // Bloquea el formulario en este dispositivo después de una inscripción
+    function bloquearFormulario() {
+      form.querySelectorAll("input, select, button").forEach((el) => (el.disabled = true));
+      boton.textContent = "Inscripción registrada ✔";
+    }
+    try {
+      if (localStorage.getItem("inscripcionEnviada") === "1") {
+        bloquearFormulario();
+        mostrar("Ya registraste tu inscripción desde este dispositivo. ¡Gracias!", "ok");
+      }
+    } catch (_) {}
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nombre = form.nombre.value.trim();
+      const categoria = form.categoria.value;
+
+      if (nombre.split(/\s+/).length < 2) {
+        mostrar("Por favor ingresá tu nombre completo (nombre y apellido).", "error");
+        return;
+      }
+      if (!categoria) {
+        mostrar("Por favor seleccioná una categoría.", "error");
+        return;
+      }
+      if (ENDPOINT === "PEGAR_AQUI_TU_URL") {
+        mostrar("El formulario aún no está conectado. Configurá la variable ENDPOINT.", "error");
+        return;
+      }
+
+      boton.disabled = true;
+      boton.textContent = "Enviando...";
+      try {
+        // Sin cabecera Content-Type: así el navegador lo envía como texto
+        // simple y Google Apps Script lo acepta sin problemas de CORS.
+        const r = await fetch(ENDPOINT, {
+          method: "POST",
+          body: JSON.stringify({ nombre, categoria })
+        });
+        const resultado = await r.json();
+
+        if (resultado.ok) {
+          try { localStorage.setItem("inscripcionEnviada", "1"); } catch (_) {}
+          mostrar("¡Inscripción enviada con éxito! Nos vemos en la ruta 🚴", "ok");
+          form.reset();
+          bloquearFormulario();
+        } else if (resultado.error === "duplicado") {
+          mostrar("Ya existe una inscripción con ese nombre. Cada persona puede inscribirse una sola vez.", "error");
+        } else {
+          mostrar(resultado.mensaje || "No se pudo enviar la inscripción. Intentá de nuevo.", "error");
+        }
+      } catch (err) {
+        mostrar("No se pudo enviar la inscripción. Intentá de nuevo.", "error");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Inscribirme";
+      }
+    });
+  </script>
+</body>
+</html>
