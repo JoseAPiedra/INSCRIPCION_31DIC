@@ -1,0 +1,8 @@
+{
+  "info": [
+    { "src": "images/recorrido.jpg", "alt": "Mapa del recorrido" }
+  ],
+  "evento": [
+    { "src": "images/salida.jpg", "alt": "Salida del evento" }
+  ]
+}

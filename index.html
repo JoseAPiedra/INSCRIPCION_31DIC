@@ -311,15 +311,21 @@
       { nombre: "MTB",      icono: "", desc: "Categoría exclusiva para mountain bike." }
     ];
 
-    /* FOTOS: guardá las imágenes en la carpeta "images/" del repositorio y
-       agregalas aquí. Ejemplo:
-       { src: "images/info1.jpg", alt: "Mapa del recorrido" }            */
-    const FOTOS_INFO = [
-      // { src: "images/info1.jpg", alt: "Mapa del recorrido" },
-    ];
-    const FOTOS_EVENTO = [
-      // { src: "images/evento1.jpg", alt: "Salida del evento" },
-    ];
+    let FOTOS_INFO = [];
+    let FOTOS_EVENTO = [];
+
+    async function cargarFotosDinamicas() {
+      try {
+        const res = await fetch("fotos.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        FOTOS_INFO = Array.isArray(data.info) ? data.info : [];
+        FOTOS_EVENTO = Array.isArray(data.evento) ? data.evento : [];
+        renderGaleria();
+      } catch (_) {}
+    }
+
+    cargarFotosDinamicas();
 
     /* VIDEOS: pueden ser de YouTube (solo el ID) o archivos subidos a "videos/".
        { tipo: "youtube", id: "dQw4w9WgXcQ", titulo: "Recorrido" }

@@ -1,0 +1,62 @@
+name: Actualizar fotos.json
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'images/info/**'
+      - 'images/evento/**'
+      - '.github/workflows/actualizar-fotos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generar-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar fotos.json desde las carpetas
+        run: |
+          python3 - << 'EOF'
+          import json
+          from pathlib import Path
+
+          extensiones = {".jpg", ".jpeg", ".png", ".webp"}
+
+          def listar_fotos(carpeta):
+              ruta = Path(carpeta)
+              if not ruta.exists():
+                  return []
+              archivos = sorted(
+                  f for f in ruta.iterdir()
+                  if f.is_file() and f.suffix.lower() in extensiones
+              )
+              return [
+                  {
+                      "src": f.as_posix(),
+                      "alt": f.stem.replace("-", " ").replace("_", " ").capitalize()
+                  }
+                  for f in archivos
+              ]
+
+          salida = {
+              "info": listar_fotos("images/info"),
+              "evento": listar_fotos("images/evento")
+          }
+
+          Path("fotos.json").write_text(
+              json.dumps(salida, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8"
+          )
+          EOF
+
+      - name: Guardar cambios en fotos.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fotos.json
+          git diff --cached --quiet || (git commit -m "Actualiza fotos.json automáticamente" && git push)
